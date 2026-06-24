@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Meal Plans</title>
+  <style>
+    body { font-family: Arial; background: #f9f9f9; padding: 2rem; }
+    .plan-box { background: white; padding: 2rem; border-radius: 8px; max-width: 700px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .plan { margin-bottom: 1.5rem; padding: 1rem; background: #eef; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="plan-box">
+    <h2>My Meal Plans</h2>
+    {% for plan in plans %}
+      <div class="plan">
+        <strong>Health Issue:</strong> {{ plan.health_issue }}<br>
+        <strong>Breakfast:</strong> {{ plan.breakfast }}<br>
+        <strong>Lunch:</strong> {{ plan.lunch }}<br>
+        <strong>Dinner:</strong> {{ plan.dinner }}<br>
+        <em>Created on {{ plan.created_at|date:"Y-m-d H:i" }}</em>
+      </div>
+    {% empty %}
+      <p>No meal plans created yet.</p>
+    {% endfor %}
+    <p><a href="{% url 'create_meal_plan' %}">Create New Plan</a></p>
+  </div>
+</body>
+</html>

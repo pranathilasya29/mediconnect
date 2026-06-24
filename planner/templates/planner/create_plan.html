@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Meal Plan</title>
+  <style>
+    body { font-family: Arial; background: #f0f4f8; padding: 2rem; }
+    .form-box { background: white; padding: 2rem; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    textarea, input, button { width: 100%; margin: 0.5rem 0; padding: 0.6rem; border-radius: 4px; border: 1px solid #ccc; }
+    button { background: #38ada9; color: white; border: none; }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Create Meal Plan</h2>
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Save Plan</button>
+    </form>
+    <p><a href="{% url 'view_meal_plans' %}">View My Plans</a></p>
+  </div>
+</body>
+</html>

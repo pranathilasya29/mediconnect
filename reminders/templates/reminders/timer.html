@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pomodoro Reminder</title>
+  <style>
+    body { font-family: Arial; background: #f9f9f9; padding: 2rem; }
+    .timer-box { background: white; padding: 2rem; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); text-align: center; }
+    .reminder { margin: 1rem 0; padding: 1rem; background: #eef; border-radius: 6px; }
+    button { padding: 0.6rem 1rem; background: #38ada9; color: white; border: none; border-radius: 4px; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="timer-box">
+    <h2>Pomodoro Reminder</h2>
+    {% for r in reminders %}
+      <div class="reminder">
+        <strong>{{ r.medicine_name }}</strong><br>
+        Time: {{ r.time }}<br>
+        <button onclick="startReminder('{{ r.medicine_name }}', '{{ r.time }}')">Start Timer</button>
+      </div>
+    {% empty %}
+      <p>No reminders set.</p>
+    {% endfor %}
+  </div>
+
+  <script>
+    function startReminder(medicine, time) {
+      const now = new Date();
+      const [hour, minute] = time.split(":");
+      const target = new Date();
+      target.setHours(hour);
+      target.setMinutes(minute);
+      target.setSeconds(0);
+
+      const delay = target - now;
+      if (delay > 0) {
+        setTimeout(() => {
+          alert(`⏰ Time to take your medicine: ${medicine}`);
+        }, delay);
+      } else {
+        alert(`⏰ It's already past ${time} for ${medicine}`);
+      }
+    }
+  </script>
+</body>
+</html>

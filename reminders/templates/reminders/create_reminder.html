@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Reminder</title>
+  <style>
+    body { font-family: Arial; background: #f0f4f8; padding: 2rem; }
+    .form-box { background: white; padding: 2rem; border-radius: 8px; max-width: 500px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    input, button { width: 100%; margin: 0.5rem 0; padding: 0.6rem; border-radius: 4px; border: 1px solid #ccc; }
+    button { background: #4a69bd; color: white; border: none; }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Create Medicine Reminder</h2>
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Save Reminder</button>
+    </form>
+    <p><a href="{% url 'reminder_timer' %}">Go to Timer</a></p>
+  </div>
+</body>
+</html>
